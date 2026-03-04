@@ -1,0 +1,137 @@
+{
+  "step": 2,
+  "generated_at": "2026-03-01T15:04:16.177981+00:00",
+  "global_pass": true,
+  "steering_vector_tests": true,
+  "scenarios": {
+    "Site A \u2014 Standard": {
+      "kkt": {
+        "stationarity_residual": 4.4556164460395267e-13,
+        "feasibility_residual": 7.304727555988313e-15,
+        "direction_residual": 1.821915317124261e-15,
+        "objective_value": 1594.0858706232366,
+        "stationarity_pass": true,
+        "feasibility_pass": true,
+        "direction_pass": true,
+        "kkt_pass": true,
+        "tolerance_used": 1e-06
+      },
+      "compliance": {
+        "directions": [
+          {
+            "angle_deg": -10.0,
+            "rho": 0.7139210878381622,
+            "S_Wpm2": 0.006489489578830365,
+            "E_Vpm": 2.211238315776018,
+            "S_compliant": true,
+            "E_compliant": true
+          },
+          {
+            "angle_deg": 40.0,
+            "rho": 0.7139210878381621,
+            "S_Wpm2": 0.006489489578830363,
+            "E_Vpm": 2.211238315776018,
+            "S_compliant": true,
+            "E_compliant": true
+          }
+        ],
+        "all_compliant": true
+      },
+      "quantization": {
+        "epsilon_norm": 0.0003698071938322913,
+        "theoretical_bound": 0.0006905339660024879,
+        "all_bounds_hold": true
+      },
+      "mainlobe_gain_dBi": -19.836480756801485
+    },
+    "Site B \u2014 Desired Near Protected (7\u00b0 gap)": {
+      "kkt": {
+        "stationarity_residual": 3.9514582757069115e-13,
+        "feasibility_residual": 7.440979423785538e-15,
+        "direction_residual": 2.264996731266616e-15,
+        "objective_value": 1564.0722310486124,
+        "stationarity_pass": true,
+        "feasibility_pass": true,
+        "direction_pass": true,
+        "kkt_pass": true,
+        "tolerance_used": 1e-06
+      },
+      "compliance": {
+        "directions": [
+          {
+            "angle_deg": 25.0,
+            "rho": 0.6964483938548998,
+            "S_Wpm2": 0.006175725738966574,
+            "E_Vpm": 2.157119882977494,
+            "S_compliant": true,
+            "E_compliant": true
+          },
+          {
+            "angle_deg": -20.0,
+            "rho": 0.6964483938548998,
+            "S_Wpm2": 0.006175725738966574,
+            "E_Vpm": 2.157119882977494,
+            "S_compliant": true,
+            "E_compliant": true
+          }
+        ],
+        "all_compliant": true
+      },
+      "quantization": {
+        "epsilon_norm": 0.00040607486251103273,
+        "theoretical_bound": 0.0006905339660024879,
+        "all_bounds_hold": true
+      },
+      "mainlobe_gain_dBi": -20.051706140886836
+    },
+    "Site C \u2014 Multi-Interferer Urban Stress Test": {
+      "kkt": {
+        "stationarity_residual": 4.8809343830443e-13,
+        "feasibility_residual": 8.233821441490076e-15,
+        "direction_residual": 1.0520918131008308e-15,
+        "objective_value": 2404.3184938782892,
+        "stationarity_pass": true,
+        "feasibility_pass": true,
+        "direction_pass": true,
+        "kkt_pass": true,
+        "tolerance_used": 1e-06
+      },
+      "compliance": {
+        "directions": [
+          {
+            "angle_deg": -15.0,
+            "rho": 0.5807645825499361,
+            "S_Wpm2": 0.004294477833833669,
+            "E_Vpm": 1.7988107078736393,
+            "S_compliant": true,
+            "E_compliant": true
+          },
+          {
+            "angle_deg": 15.0,
+            "rho": 0.5807645825499361,
+            "S_Wpm2": 0.004294477833833669,
+            "E_Vpm": 1.7988107078736393,
+            "S_compliant": true,
+            "E_compliant": true
+          },
+          {
+            "angle_deg": 45.0,
+            "rho": 0.5807645825499361,
+            "S_Wpm2": 0.004294477833833669,
+            "E_Vpm": 1.7988107078736393,
+            "S_compliant": true,
+            "E_compliant": true
+          }
+        ],
+        "all_compliant": true
+      },
+      "quantization": {
+        "epsilon_norm": 0.00042879904923511544,
+        "theoretical_bound": 0.0006905339660024879,
+        "all_bounds_hold": true
+      },
+      "mainlobe_gain_dBi": -21.6294824956468
+    }
+  },
+  "proceed_to_step3": true
+}

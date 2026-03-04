@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "generated_at": "2026-02-28T18:19:16.843635+00:00",
+    "paper": "FPGA-Based Adaptive EMF-Aware Beamforming (Ioannou et al. 2025)",
+    "step": 1,
+    "description": "Locked system parameters \u2014 do not edit manually"
+  },
+  "physical_constants": {
+    "C_MS": 299792458.0,
+    "ETA0": 376.730313668
+  },
+  "antenna_array": {
+    "FC_HZ": 3500000000.0,
+    "LAMBDA": 0.085654988,
+    "M": 16,
+    "D": 0.042827494,
+    "PT_W": 1.0
+  },
+  "geometry": {
+    "R_M": 10.0,
+    "AZ_STEP_DEG": 5.0,
+    "EL_VALS_DEG": [
+      -10,
+      0,
+      10
+    ]
+  },
+  "emf_limits": {
+    "S_LIMIT_WPM2": 10.0,
+    "E_LIMIT_VPM": 86.80210984394331,
+    "GAMMA_S": 28.024956081989643,
+    "GAMMA_E": 28.024956081989647,
+    "regulatory_ref": "IEEE C95.1-2019 general public, 3.5 GHz"
+  },
+  "fpga_quantization": {
+    "FPGA_WORD_BITS": 16,
+    "FPGA_FRAC_BITS": 12,
+    "QUANT_ERROR_BOUND": 0.0006905339660024879,
+    "GAMMA_DESIGN_TARGET": 28.024265548023642
+  },
+  "risk_functional": {
+    "W_E": 0.6,
+    "W_H": 0.4,
+    "TAU": 0.38,
+    "E_QUANTILE": 0.95
+  },
+  "dataset": {
+    "N_SITES": 15,
+    "N_TIMES_PER_SITE": 24,
+    "POI_TYPES": [
+      "school",
+      "hospital",
+      "residential_balcony",
+      "park",
+      "office"
+    ],
+    "CONFORMAL_ALPHA": 0.1,
+    "PAS_DILATION_DEG": 3.0
+  },
+  "reproducibility": {
+    "GLOBAL_SEED": 42
+  }
+}
