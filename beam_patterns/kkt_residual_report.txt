@@ -1,20 +1,22 @@
 KKT RESIDUAL REPORT — proof.pdf §4 Proposition 1
-Generated: 2026-03-01T15:04:16.176926+00:00
+Generated : 2026-03-12T08:12:41.268104+00:00
+Config    : system_config.json
+Array     : M=16  fc=3.50 GHz  D=42.857 mm  R=10.0 m
 ============================================================
 
 Scenario : Site A — Standard
-  Stationarity residual : 4.4556e-13  PASS
-  Feasibility residual  : 7.3047e-15  PASS
-  Objective value (wRw) : 1594.085871
+  Stationarity residual : 4.4564e-13  PASS
+  Feasibility residual  : 5.2674e-15  PASS
+  Objective value (wRw) : 1594.141003
 
 Scenario : Site B — Desired Near Protected (7° gap)
-  Stationarity residual : 3.9515e-13  PASS
-  Feasibility residual  : 7.4410e-15  PASS
-  Objective value (wRw) : 1564.072231
+  Stationarity residual : 4.1424e-13  PASS
+  Feasibility residual  : 3.8921e-15  PASS
+  Objective value (wRw) : 1564.125686
 
 Scenario : Site C — Multi-Interferer Urban Stress Test
-  Stationarity residual : 4.8809e-13  PASS
-  Feasibility residual  : 8.2338e-15  PASS
-  Objective value (wRw) : 2404.318494
+  Stationarity residual : 5.4559e-13  PASS
+  Feasibility residual  : 8.9628e-15  PASS
+  Objective value (wRw) : 2404.401619
 
 Tolerance: 1e-6

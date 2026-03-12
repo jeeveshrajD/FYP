@@ -1,6 +1,6 @@
 {
   "step": 4,
-  "generated_at": "2026-03-04T13:30:50.662525+00:00",
+  "generated_at": "2026-03-12T08:03:45.416489+00:00",
   "hyperparameters": {
     "n_estimators": 600,
     "max_depth": 6,
@@ -11,9 +11,8 @@
     "gamma": 0.1,
     "reg_alpha": 0.1,
     "reg_lambda": 1.5,
-    "scale_pos_weight": 3.5752,
+    "scale_pos_weight": 2.9056,
     "eval_metric": "aucpr",
-    "use_label_encoder": false,
     "random_state": 42,
     "n_jobs": -1,
     "verbosity": 0
@@ -21,38 +20,38 @@
   "pca_components": 5,
   "pca_variance_kept": 0.95,
   "cv_mean_metrics": {
-    "recall_tau": 0.958,
-    "precision": 0.9161,
-    "f1": 0.9358,
-    "auc_pr": 0.9883,
-    "auc_roc": 0.9966,
-    "protected_deg": 5903.668,
-    "false_negatives": 153.6
+    "recall_tau": 0.978,
+    "precision": 0.9337,
+    "f1": 0.9552,
+    "auc_pr": 0.9929,
+    "auc_roc": 0.9975,
+    "protected_deg": 6969.668,
+    "false_negatives": 85.6
   },
   "conformal": {
     "alpha": 0.1,
     "target_coverage": 0.9,
-    "q_alpha_mean_cv": 0.004258497045675958,
-    "q_alpha_final": 0.003027867565788789,
-    "empirical_coverage": 0.9725,
+    "q_alpha_mean_cv": 0.006923845051034319,
+    "q_alpha_final": 0.013971201016245634,
+    "empirical_coverage": 0.9399,
     "coverage_pass": true
   },
   "oof_overall": {
-    "recall_tau": 0.9548,
-    "false_negatives": 768,
-    "total_positives": 16996
+    "recall_tau": 0.9785,
+    "false_negatives": 428,
+    "total_positives": 19910
   },
   "top_features": [
     "E_field_variance",
-    "array_gain_abs",
+    "human_presence",
     "S_Wpm2",
+    "array_gain_abs",
     "sidelobe_ratio",
-    "E_Vpm",
-    "E_q50",
-    "E_q90",
     "E_q95",
+    "E_q90",
+    "E_cvar95",
     "E_q99",
-    "E_cvar95"
+    "E_q50"
   ],
   "proceed_to_step5": true
 }

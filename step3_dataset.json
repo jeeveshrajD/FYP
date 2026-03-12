@@ -1,6 +1,6 @@
 {
   "step": 3,
-  "generated_at": "2026-03-01T16:59:22.715645+00:00",
+  "generated_at": "2026-03-12T07:53:58.005036+00:00",
   "total_rows": 77760,
   "n_sites": 15,
   "n_times": 24,
@@ -39,7 +39,7 @@
     "H_day_variability"
   ],
   "target_column": "is_protected",
-  "positive_rate": 21.86,
+  "positive_rate": 25.6,
   "tau": 0.38,
   "fold_column": "fold",
   "n_folds": 5,
