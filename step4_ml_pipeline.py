@@ -571,26 +571,26 @@ def plot_feature_importance(importances: np.ndarray,
     colours = [get_colour(n) for n in sorted_names]
 
     fig, ax = plt.subplots(figsize=(12, 9))
-    fig.patch.set_facecolor("#0d1117")
-    ax.set_facecolor("#0d1117")
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
     ax.barh(range(len(sorted_names)), sorted_vals,
-            color=colours, edgecolor="#30363d", linewidth=0.4)
+            color=colours, edgecolor="#cccccc", linewidth=0.4)
     ax.set_yticks(range(len(sorted_names)))
-    ax.set_yticklabels(sorted_names, fontsize=8, color="#c9d1d9")
+    ax.set_yticklabels(sorted_names, fontsize=8, color="#222222")
     ax.set_xlabel("Relative Importance (averaged over 5 folds)",
-                  color="#c9d1d9", fontsize=10)
+                  color="#222222", fontsize=10)
     ax.set_title(
         "Feature Importance — PAS Classifier\n"
         "Blue=EMF  Green=Human Presence  Purple=Geometry  Yellow=Uncertainty",
-        color="#c9d1d9", fontsize=11)
-    ax.tick_params(colors="#c9d1d9")
+        color="#222222", fontsize=11)
+    ax.tick_params(colors="#222222")
     for sp in ax.spines.values():
-        sp.set_color("#30363d")
-    ax.grid(axis="x", color="#21262d", linewidth=0.6)
+        sp.set_color("#cccccc")
+    ax.grid(axis="x", color="#dddddd", linewidth=0.6)
     ax.invert_yaxis()
     plt.tight_layout()
     plt.savefig(path, dpi=150, bbox_inches="tight",
-                facecolor=fig.get_facecolor())
+                facecolor="#ffffff")
     plt.close()
     print(f"  -> Saved: {path}")
 
@@ -612,11 +612,11 @@ def plot_calibration(y_true: np.ndarray,
                      path: str) -> None:
     """Reliability diagram + conformal upper bound scatter."""
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-    fig.patch.set_facecolor("#0d1117")
+    fig.patch.set_facecolor("#ffffff")
 
     # Panel 1: Reliability diagram (calibration curve)
     ax1 = axes[0]
-    ax1.set_facecolor("#0d1117")
+    ax1.set_facecolor("#ffffff")
     bin_edges = np.linspace(0, 1, 11)
     bin_mids  = (bin_edges[:-1] + bin_edges[1:]) / 2
     frac_pos  = []
@@ -625,50 +625,50 @@ def plot_calibration(y_true: np.ndarray,
         frac_pos.append(y_true[mask].mean() if mask.sum() > 0 else np.nan)
     frac_pos = np.array(frac_pos)
 
-    ax1.plot([0, 1], [0, 1], "--", color="#8b949e", lw=1.2,
+    ax1.plot([0, 1], [0, 1], "--", color="#888888", lw=1.2,
              label="Perfect calibration")
-    ax1.scatter(bin_mids, frac_pos, color="#58a6ff", s=60, zorder=5,
+    ax1.scatter(bin_mids, frac_pos, color="#1a6fba", s=60, zorder=5,
                 label="Model calibration")
-    ax1.plot(bin_mids, frac_pos, color="#58a6ff", lw=1.2, alpha=0.7)
-    ax1.set_xlabel("Mean predicted probability", color="#c9d1d9", fontsize=10)
-    ax1.set_ylabel("Fraction of positives",      color="#c9d1d9", fontsize=10)
+    ax1.plot(bin_mids, frac_pos, color="#1a6fba", lw=1.2, alpha=0.7)
+    ax1.set_xlabel("Mean predicted probability", color="#222222", fontsize=10)
+    ax1.set_ylabel("Fraction of positives",      color="#222222", fontsize=10)
     ax1.set_title("Reliability Diagram\n(close to diagonal = well-calibrated)",
-                  color="#c9d1d9", fontsize=11)
-    ax1.tick_params(colors="#c9d1d9")
+                  color="#222222", fontsize=11)
+    ax1.tick_params(colors="#222222")
     for sp in ax1.spines.values():
-        sp.set_color("#30363d")
-    ax1.grid(color="#21262d", lw=0.6)
-    ax1.legend(facecolor="#161b22", edgecolor="#30363d",
-               labelcolor="#c9d1d9", fontsize=8)
+        sp.set_color("#cccccc")
+    ax1.grid(color="#dddddd", lw=0.6)
+    ax1.legend(facecolor="#ffffff", edgecolor="#cccccc",
+               labelcolor="#222222", fontsize=8)
 
     # Panel 2: Conformal upper bound U vs raw probability
     ax2 = axes[1]
-    ax2.set_facecolor("#0d1117")
+    ax2.set_facecolor("#ffffff")
     ax2.scatter(y_prob[y_true == 0], U[y_true == 0],
-                color="#58a6ff", alpha=0.3, s=4, label="Safe (y=0)")
+                color="#1a6fba", alpha=0.3, s=4, label="Safe (y=0)")
     ax2.scatter(y_prob[y_true == 1], U[y_true == 1],
-                color="#f85149", alpha=0.4, s=6, label="Protected (y=1)")
-    ax2.axhline(TAU, color="#e3b341", lw=1.5, ls="--",
+                color="#d62728", alpha=0.4, s=6, label="Protected (y=1)")
+    ax2.axhline(TAU, color="#e07b00", lw=1.5, ls="--",
                 label=f"Threshold tau={TAU}")
-    ax2.plot([0, 1], [0, 1], "--", color="#8b949e", lw=0.8, alpha=0.5)
+    ax2.plot([0, 1], [0, 1], "--", color="#888888", lw=0.8, alpha=0.5)
     ax2.set_xlabel("Raw predicted probability p_hat",
-                   color="#c9d1d9", fontsize=10)
+                   color="#222222", fontsize=10)
     ax2.set_ylabel("Conformal upper bound U = p_hat + q_alpha",
-                   color="#c9d1d9", fontsize=10)
+                   color="#222222", fontsize=10)
     ax2.set_title(
         "Conformal Upper Bound U vs Raw Probability\n"
         "to_do_final §3.5 Eq.11  U = p_hat + q_alpha",
-        color="#c9d1d9", fontsize=11)
-    ax2.tick_params(colors="#c9d1d9")
+        color="#222222", fontsize=11)
+    ax2.tick_params(colors="#222222")
     for sp in ax2.spines.values():
-        sp.set_color("#30363d")
-    ax2.grid(color="#21262d", lw=0.6)
-    ax2.legend(facecolor="#161b22", edgecolor="#30363d",
-               labelcolor="#c9d1d9", fontsize=8)
+        sp.set_color("#cccccc")
+    ax2.grid(color="#dddddd", lw=0.6)
+    ax2.legend(facecolor="#ffffff", edgecolor="#cccccc",
+               labelcolor="#222222", fontsize=8)
 
     plt.tight_layout()
     plt.savefig(path, dpi=150, bbox_inches="tight",
-                facecolor=fig.get_facecolor())
+                facecolor="#ffffff")
     plt.close()
     print(f"  -> Saved: {path}")
 
@@ -689,8 +689,8 @@ def plot_confusion_matrix(y_true: np.ndarray,
     """Aggregated OOF confusion matrix."""
     cm = confusion_matrix(y_true, y_pred)
     fig, ax = plt.subplots(figsize=(6, 5))
-    fig.patch.set_facecolor("#0d1117")
-    ax.set_facecolor("#0d1117")
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
 
     sns.heatmap(
         cm, annot=True, fmt=",d", cmap="Blues",
@@ -700,16 +700,16 @@ def plot_confusion_matrix(y_true: np.ndarray,
         # FIX: white annotation text — original #0d1117 was invisible on dark cells
         annot_kws={"size": 13, "color": "#ffffff"},
     )
-    ax.set_xlabel("Predicted Label", color="#c9d1d9", fontsize=11)
-    ax.set_ylabel("True Label",      color="#c9d1d9", fontsize=11)
+    ax.set_xlabel("Predicted Label", color="#222222", fontsize=11)
+    ax.set_ylabel("True Label",      color="#222222", fontsize=11)
     ax.set_title(
         "OOF Confusion Matrix (all 5 folds)\n"
         "FN = missed unsafe directions (safety critical!)",
-        color="#c9d1d9", fontsize=11)
-    ax.tick_params(colors="#c9d1d9")
+        color="#222222", fontsize=11)
+    ax.tick_params(colors="#222222")
     plt.tight_layout()
     plt.savefig(path, dpi=150, bbox_inches="tight",
-                facecolor=fig.get_facecolor())
+                facecolor="#ffffff")
     plt.close()
     print(f"  -> Saved: {path}")
 
@@ -730,7 +730,7 @@ def plot_risk_distribution(y_true: np.ndarray,
                            path: str) -> None:
     """Probability + U distributions by true label."""
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-    fig.patch.set_facecolor("#0d1117")
+    fig.patch.set_facecolor("#ffffff")
 
     for ax, vals, title, xlabel in [
         (axes[0], y_prob,
@@ -740,28 +740,28 @@ def plot_risk_distribution(y_true: np.ndarray,
          "Conformal Upper Bound U",
          "U = p_hat + q_alpha"),
     ]:
-        ax.set_facecolor("#0d1117")
-        ax.hist(vals[y_true == 0], bins=50, color="#58a6ff",
+        ax.set_facecolor("#ffffff")
+        ax.hist(vals[y_true == 0], bins=50, color="#1a6fba",
                 alpha=0.6, density=True, label="Safe (y=0)")
-        ax.hist(vals[y_true == 1], bins=50, color="#f85149",
+        ax.hist(vals[y_true == 1], bins=50, color="#d62728",
                 alpha=0.6, density=True, label="Protected (y=1)")
-        ax.axvline(tau, color="#e3b341", lw=1.5, ls="--",
+        ax.axvline(tau, color="#e07b00", lw=1.5, ls="--",
                    label=f"tau={tau}")
-        ax.axvline(0.5, color="#8b949e", lw=1.0, ls=":", alpha=0.7,
+        ax.axvline(0.5, color="#888888", lw=1.0, ls=":", alpha=0.7,
                    label="p=0.5")
-        ax.set_xlabel(xlabel,  color="#c9d1d9", fontsize=10)
-        ax.set_ylabel("Density", color="#c9d1d9", fontsize=10)
-        ax.set_title(title,    color="#c9d1d9", fontsize=11)
-        ax.tick_params(colors="#c9d1d9")
+        ax.set_xlabel(xlabel,  color="#222222", fontsize=10)
+        ax.set_ylabel("Density", color="#222222", fontsize=10)
+        ax.set_title(title,    color="#222222", fontsize=11)
+        ax.tick_params(colors="#222222")
         for sp in ax.spines.values():
-            sp.set_color("#30363d")
-        ax.grid(color="#21262d", lw=0.6)
-        ax.legend(facecolor="#161b22", edgecolor="#30363d",
-                  labelcolor="#c9d1d9", fontsize=8)
+            sp.set_color("#cccccc")
+        ax.grid(color="#dddddd", lw=0.6)
+        ax.legend(facecolor="#ffffff", edgecolor="#cccccc",
+                  labelcolor="#222222", fontsize=8)
 
     plt.tight_layout()
     plt.savefig(path, dpi=150, bbox_inches="tight",
-                facecolor=fig.get_facecolor())
+                facecolor="#ffffff")
     plt.close()
     print(f"  -> Saved: {path}")
 

@@ -1,0 +1,22 @@
+{
+  "step": 5,
+  "generated_at": "2026-03-15T13:25:19.666325+00:00",
+  "fixes_applied": [
+    "peak_hour_extraction",
+    "desired_direction_exclusion_15deg",
+    "max_constraints_7",
+    "tikhonov_regularisation"
+  ],
+  "n_sites": 15,
+  "aggregate": {
+    "ml_compliance_rate": 1.0,
+    "gt_compliance_rate": 1.0,
+    "mean_recall_5deg": 1.0,
+    "mean_gain_delta_dBi": 0.6033
+  },
+  "safety_checks": {
+    "ml_emf_compliance": true,
+    "recall_target_met": true
+  },
+  "proceed_to_fpga": true
+}

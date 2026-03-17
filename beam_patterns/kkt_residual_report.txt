@@ -1,5 +1,5 @@
 KKT RESIDUAL REPORT — proof.pdf §4 Proposition 1
-Generated : 2026-03-12T08:12:41.268104+00:00
+Generated : 2026-03-15T12:13:38.697698+00:00
 Config    : system_config.json
 Array     : M=16  fc=3.50 GHz  D=42.857 mm  R=10.0 m
 ============================================================
